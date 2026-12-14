@@ -6,8 +6,8 @@ ABSyncs SP is a Windows desktop application for measuring internet speed and dia
 
 ## Guides
 
-- [English user guide](docs/USER-GUIDE-EN.md)
-- [دليل الاستخدام باللغة العربية](docs/USER-GUIDE-AR.md)
+- [English user guide](USER-GUIDE-EN.md)
+- [دليل الاستخدام باللغة العربية](USER-GUIDE-AR.md)
 
 ## Features
 
