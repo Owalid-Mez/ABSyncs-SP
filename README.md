@@ -1,22 +1,42 @@
-# ABSyncs SP v1.0.2
+# ABSyncs SP
 
-ABSyncs SP is a Windows desktop application for provider-based speed tests, PC and network diagnostics, and optional Windows QoS policies. Game Ping is provided on the ABSyncs website.
+**Know your connection. Tune what you can. No ads in the app.**
 
-## Download
+ABSyncs SP is a Windows desktop application for measuring internet speed and diagnosing local network conditions. It can run Cloudflare tests or optional M-Lab NDT7 tests, show latency and jitter, inspect adapters and routes, and apply selected Windows QoS settings. The app contains no advertisements. Game Ping remains a website feature at [absyncs.xyz/games](https://absyncs.xyz/games).
 
-Upload only ABSyncs-SP-Setup-1.0.2.exe from release/github-assets-v1.0.2/ as the GitHub Release asset. The installer includes the self-contained Windows x64 application and the M-Lab disclosure shown during setup. ABSyncs SP has no in-app advertising.
+## Production installer
 
-## Important limits
+The production build requires Windows, the .NET 10 SDK, and Inno Setup 6. Run:
 
-- DSCP markings may be ignored or changed by network equipment and cannot guarantee lower latency.
-- The optional Windows QoS throttle controls outbound traffic for the selected app; it does not cap arbitrary inbound downloads.
-- The optional M-Lab NDT7 provider sends measurements to Measurement Lab, which publishes measurement data. Review the in-app disclosure and M-Lab policies before opting in.
+```powershell
+.\build-release.ps1
+```
 
-## Release details
+The script publishes a self-contained Windows x64 app and creates the installer. The GitHub upload folder is `release/github-assets-v1.0.2/`; it contains only `ABSyncs-SP-Setup-1.0.2.exe`. Upload that file to a GitHub Release and use the supplied `README-GITHUB-RELEASE.md` for the tag, title, notes, and SHA-256.
 
-- Tag: v1.0.2
-- Title: ABSyncs SP v1.0.2 — Speed Test & Network Optimizer
-- Asset: ABSyncs-SP-Setup-1.0.2.exe
-- SHA-256: 4FCC2FF8203AB51F08D45193B5D55010597A8DA4205E95674F1CE391C3173741
+Setup requires administrator approval for selected Windows QoS and route actions. It displays the optional M-Lab disclosure and finishes without launching ABSyncs SP.
 
-The SHA-256 is provided for verification. The GitHub release upload folder contains only the setup executable.
+## Guides
+
+- [English user guide](docs/USER-GUIDE-EN.md)
+- [دليل الاستخدام باللغة العربية](docs/USER-GUIDE-AR.md)
+
+## Features
+
+- Cloudflare and optional M-Lab NDT7 speed tests with download, upload, latency, jitter, and a live graph.
+- DNS, packet-loss, bufferbloat, adapter, route, hardware, and background-traffic diagnostics.
+- Optional Windows QoS controls, including DSCP policies and outbound throttling for selected apps.
+- Local network information to help configure device priority in a compatible router.
+
+Windows QoS and DSCP behavior depends on Windows and the network equipment. Markings may be ignored or changed, and the app cannot guarantee lower latency. The outbound throttle does not cap arbitrary inbound downloads. Npcap is not required.
+
+## Version metadata
+
+Copyright © 2026 ABSyncs Software. All rights reserved.
+
+## Source layout
+
+- `MainWindow.xaml` and code-behind: main window and speed test.
+- `NetworkOptimizerWindow.xaml` and `HardwareWindow.xaml`: optimizer and hardware views hosted in the main window.
+- `logo/`: application icons and artwork.
+- `installer/ABSyncsSP.iss`: production installer definition and M-Lab disclosure acknowledgement.
