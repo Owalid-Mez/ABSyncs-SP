@@ -17,7 +17,7 @@ The screenshots in this guide show the English interface. Local identifiers have
 2. Before using M-Lab, review the data-use notice and choose the consent option. M-Lab measurements may include your public IP address and are publicly available under M-Lab's policies. Cloudflare is available if you do not want to use M-Lab.
 3. Select **Start test**. Review latency, download, upload, jitter, and the throughput graph.
 
-![ABSyncs SP speed test screen in English](docs/images/speedtest.png)
+![ABSyncs SP speed test screen in English](/images/speedtest.png)
 
 *The speed test screen shows the selected provider, latency, download and upload results, jitter, and the live throughput graph.*
 
@@ -29,7 +29,7 @@ Open **Network optimizer** and choose a diagnostic or setting:
 
 To use automatic tray mode, select the game's executable and enable **Move ABSyncs SP to the system tray while this game is running** before launching it. When the selected file is `Game\League of Legends.exe`, ABSyncs also watches the matching League client processes, so it can move to the tray as soon as the League client opens. The monitor continues while you view another page in ABSyncs SP. Hover over the tray icon or right-click it to see the PC's current download and upload rates. These are live adapter traffic rates, not the maximum speed of your internet plan.
 
-![ABSyncs SP network optimizer screen in English](docs/images/network-optimizer.png)
+![ABSyncs SP network optimizer screen in English](/images/network-optimizer.png)
 
 *The optimizer provides local PC priority details and controls for Windows network policies. Sensitive local network values in this image have been obscured.*
 
@@ -53,7 +53,7 @@ These names are common conventions, not universal router presets. Choose the val
 
 QoS and route changes may require administrator access. Npcap is not required.
 
-![ABSyncs SP network monitoring screen in English](docs/images/live-network-monitor.png)
+![ABSyncs SP network monitoring screen in English](/images/live-network-monitor.png)
 
 *The network monitor displays connection diagnostics and policy status. Personal process details in this image have been obscured.*
 
@@ -61,7 +61,7 @@ QoS and route changes may require administrator access. Npcap is not required.
 
 Open **Hardware** to view detected processor, graphics, memory, storage, and network adapter information.
 
-![ABSyncs SP hardware screen in English](docs/images/hardware-specs.png)
+![ABSyncs SP hardware screen in English](/images/hardware-specs.png)
 
 *The hardware screen summarizes the components detected by Windows. The computer name in this image has been obscured.*
 
