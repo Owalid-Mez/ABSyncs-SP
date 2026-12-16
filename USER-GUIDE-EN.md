@@ -68,7 +68,7 @@ You do **not** need to be a network expert to use this app. Below, every screen 
 ### What every word on this card means
 
 - **IP (`192.168.100.2`):** Your PC's **home address** inside your local Wi-Fi or cable network (not your public internet IP).
-- **MAC (`F4-39-09-30-02-37`):** Your network card's **permanent hardware serial ID** (like a license plate). Routers use this to recognize your exact PC even if its local IP changes.
+- **MAC (`F4-01-09-30-02-27`):** Your network card's **permanent hardware serial ID** (like a license plate). Routers use this to recognize your exact PC even if its local IP changes.
 - **Router (`192.168.100.254`):** Your home router's address (also called the **default gateway**). Everything leaving your house goes through this address.
 - **VMware / vEthernet (WSL) (`Router —`):** Virtual network adapters created if you run virtual machines or Windows Subsystem for Linux (WSL). They show `Router —` because they are internal virtual adapters, not your main internet cable.
 - **`Copy details`:** Copies your IP, MAC, and Router address so you can paste them into your router's **Device Priority** or **DHCP IP Reservation** page.
