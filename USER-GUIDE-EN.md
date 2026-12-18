@@ -23,7 +23,7 @@ You do **not** need to be a router engineer to use this app. Complex manual rout
 
 ## 1. Speed Test (Main Screen)
 
-![ABSyncs SP Speed Test screen](docs/images/interface.PNG)
+![ABSyncs SP Speed Test screen](images/interface.PNG)
 
 *The main Speed test screen showing Idle Latency, Download, Upload, Jitter, PC Hardware, Live PC Traffic, and the Live Throughput graph.*
 
@@ -46,7 +46,7 @@ You do **not** need to be a router engineer to use this app. Complex manual rout
 
 ## 2. Network Optimizer (Overview)
 
-![ABSyncs SP Network Optimizer screen](docs/images/network%20optimizer.PNG)
+![ABSyncs SP Network Optimizer screen](images/network%20optimizer.PNG)
 
 *The Network optimizer screen with the diagnostic selector at the top right and easy optimization cards below.*
 
@@ -75,7 +75,7 @@ Want to make your gaming connection smoother without tweaking router settings? O
 
 ## 4. Windows Hotspot & Traffic Shaper (WinDivert)
 
-![Windows Hotspot and Traffic Shaper card](docs/images/WindowsHotSpot.PNG)
+![Windows Hotspot and Traffic Shaper card](images/WindowsHotSpot.PNG)
 
 *Share this PC's internet over Windows Mobile Hotspot or a second Ethernet port, and limit how fast phones or other PCs can download/upload so your game stays fast.*
 
@@ -96,7 +96,7 @@ Want to make your gaming connection smoother without tweaking router settings? O
 
 ## 5. App Traffic Priority & Bandwidth Control
 
-![App Traffic Priority and Bandwidth Control card](docs/images/Apptraficpriority.PNG)
+![App Traffic Priority and Bandwidth Control card](images/Apptraficpriority.PNG)
 
 *Choose specific games or work apps to prioritize, limit heavy background uploaders, or cap all other unmatched apps on this PC.*
 
@@ -109,7 +109,7 @@ Want to make your gaming connection smoother without tweaking router settings? O
 
 ## 6. PC Priority on This Network
 
-![PC Priority on This Network card](docs/images/Pcpriority.PNG)
+![PC Priority on This Network card](images/Pcpriority.PNG)
 
 *Shows redacted/masked adapter network details and optional PC-wide DSCP tagging on Windows Private networks.*
 
@@ -119,9 +119,9 @@ Want to make your gaming connection smoother without tweaking router settings? O
 
 ## 7. Local Route Preference & Cloudflare WARP Routing
 
-![Local Route Preference card](docs/images/localroutepreferance.PNG)
+![Local Route Preference card](images/localroutepreferance.PNG)
 
-![Cloudflare WARP Routing card](docs/images/Clouadflarewarprouting.PNG)
+![Cloudflare WARP Routing card](images/Clouadflarewarprouting.PNG)
 
 *Compare multiple adapters (Ethernet vs Wi-Fi/USB tether) or compare Direct ISP routing against Cloudflare WARP (`WireGuard` / `MASQUE`).*
 
@@ -132,9 +132,9 @@ Want to make your gaming connection smoother without tweaking router settings? O
 
 ## 8. Diagnostic Results: Bufferbloat, Packet Loss, DNS & Traceroute
 
-![Diagnostic summary cards, DNS benchmark, and Network Adapter Diagnostics](docs/images/diagnoseresult.PNG)
+![Diagnostic summary cards, DNS benchmark, and Network Adapter Diagnostics](images/diagnoseresult.PNG)
 
-![Route Diagnostics Traceroute output](docs/images/TraceRoute.PNG)
+![Route Diagnostics Traceroute output](images/TraceRoute.PNG)
 
 *Inspect Bufferbloat under simultaneous download + upload load, Packet Loss, Live Background Traffic, DNS response times, Adapter health, and redacted Traceroute hops.*
 
@@ -147,7 +147,7 @@ Want to make your gaming connection smoother without tweaking router settings? O
 
 ## 9. Hardware Specifications
 
-![Hardware Specifications screen](docs/images/hardwarespecification.PNG)
+![Hardware Specifications screen](images/hardwarespecification.PNG)
 
 *Summarizes CPU, GPU (with driver & VRAM), RAM & Windows edition (computer name redacted), motherboard/BIOS, storage drives, and network adapters.*
 
