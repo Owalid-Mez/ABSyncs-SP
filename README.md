@@ -35,3 +35,4 @@ Upload only ABSyncs-SP-Setup-1.0.5.exe from release/github-assets-v1.0.5/ as the
 - SHA-256: E7FBB2CC354F40D697D7878DDCBF5C7F35ABB2F93D90F65BE12AB60D269BD202
 
 The SHA-256 is provided for verification. The GitHub release upload folder contains only the setup executable.
+📖 **User Guides:** [English Guide](USER-GUIDE-EN.md) · [دليل الاستخدام بالعربية](USER-GUIDE-AR.md)
