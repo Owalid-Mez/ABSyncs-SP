@@ -16,9 +16,9 @@ Get the Windows x64 installer from the [latest GitHub Release](https://github.co
 - **Publisher:** `ABSyncs Software` ([absyncs.xyz](https://absyncs.xyz))
 - **Copyright:** `© 2026 ABSyncs Software. All rights reserved.`
 - **Installer (Windows x64):** `ABSyncs-SP-Setup-1.0.5.exe`
-- **SHA-256:** `96C97D7A2D506B24A090DDE4DA0C015D9BA54750CED24CC4361542FF3758A938`
+- **SHA-256:** `D312F7A7FBE657123CB1B67C0B4AF6B0D967F6796C8BCC7533196C061ED75CD2`
 
-The release builds a self-contained Windows x64 application, so installing a separate .NET runtime is not required. Setup requests administrator approval because selected Windows QoS and route-metric operations require elevation. It shows the optional M-Lab data-use disclosure before installation and does not auto-launch the app when finished.
+The release builds a self-contained Windows x64 application (with the official signed WinDivert x64 driver bundled for the optional Hotspot Traffic Shaper), so installing a separate .NET runtime is not required. Setup requests administrator approval because selected Windows QoS, TCP tuning, route-metric, and WinDivert shaping operations require elevation. It shows the optional M-Lab data-use disclosure before installation and does not auto-launch the app when finished.
 
 ## User guides
 
@@ -37,9 +37,9 @@ The release builds a self-contained Windows x64 application, so installing a sep
   - Provides direct **Connect WARP**, **Disconnect WARP**, and **Refresh status** controls without leaving the optimizer.
   - Compares **Direct vs WARP** against Cloudflare Edge (`1.1.1.1:443`), regional cloud endpoints (Frankfurt, Paris, London, Virginia, Singapore), or a custom `host[:port]`.
   - Runs 1 warmup probe + 7 TCP probes per path to measure median latency, jitter, and probe reliability, keeping Direct unless WARP reduces median latency by at least `2 ms` (or breaks a tight tie with `> 5 ms` lower jitter).
+- **One-Click Gamer Optimization:** Simple 1-click optimization for normal users (`Optimize for Gaming`) that backs up and tunes Windows multimedia network throttling (`NetworkThrottlingIndex`), MMCSS Gaming scheduler priority, immediate TCP acknowledgments (`TcpAckFrequency=1` / `TCPNoDelay=1`) on active adapters, adapter power-saving disable (`*EEE` / Green Ethernet where exposed), optional game DSCP `46 (EF)` priority + unmatched upload shield, and measures **honest Before vs After ping & jitter** (completely reversible with **Restore Windows defaults**).
+- **Windows Hotspot & Traffic Shaper (WinDivert):** Legitimate gateway management using **Windows Mobile Hotspot** (`NetworkOperatorTetheringManager`) or a reversible **Dual-NIC NAT gateway** (`New-NetNat` + `IPEnableRouter`), paired with a real **WinDivert (`WINDIVERT_LAYER_NETWORK_FORWARD`) Traffic Shaper** that rate-limits connected Hotspot/NAT devices' download & upload Mbps while prioritizing small UDP gaming/voice packets and TCP ACKs. Stops and unloads `WinDivert64.sys` immediately when turned off.
 - **Network diagnostics:** Checks adapter health, background traffic across active gateway interfaces, DNS response time, packet loss, bidirectional download + upload bufferbloat, and traceroute hops.
-- **Router SQM & Ping Assistant:** Measures ICMP latency/jitter to the local router gateway (separating Wi-Fi/LAN jitter from ISP WAN bufferbloat), performs optional SSDP/UPnP router model lookup, and auto-fills speeds from Speed Test to calculate safe SQM/QoS caps (~88% download / ~85% upload) plus IP/MAC/DSCP priority guidance for your router's own admin IP and port.
-- **Windows Hotspot & Dual-NIC Gateway (no spoofing):** Legitimate gateway management using **Windows Mobile Hotspot** (`NetworkOperatorTetheringManager`) or a reversible **Dual-NIC NAT gateway** (`New-NetNat` + `IPEnableRouter`) when this PC has two network adapters, with live downstream ARP client visibility (`iphlpapi.dll`) and full configuration backup/restore.
 - **Flexible App Priority & Bandwidth Control:** Pick any running app or `.exe` (games, Zoom, Teams, Discord, OBS, or work tools) to add multiple priority DSCP rules (`EF 46`, `AF41 34`, `AF31 26`, or custom `0–63`), limit outbound upload speeds for multiple background apps, or cap all other unmatched apps on this PC while keeping priority apps exempt. All preferences persist across launches, and **Packet loss**, **Route trace**, and **Direct vs WARP** can share the same selected target server.
 - **Route & Tray Automation:** Compares local IPv4 adapter paths with metric backup/restore, and monitors the selected game or work app (including League of Legends client executables) for automatic tray mode.
 - **Hardware summary:** Detects CPU, physical GPU, RAM, motherboard/BIOS, drives, and network adapters.
@@ -50,7 +50,9 @@ The release builds a self-contained Windows x64 application, so installing a sep
 - Direct vs WARP comparison requires Cloudflare WARP in full tunnel mode (`1.1.1.1 with WARP`); DNS-only (`DoH`) and local Proxy modes do not tunnel game traffic system-wide.
 - Windows QoS and DSCP markings only help when Windows and compatible network equipment honor them. Routers or ISPs may ignore, rewrite, or strip DSCP markings.
 - The background application limit controls outbound upload traffic via Windows QoS; it does not cap arbitrary incoming downloads.
-- **No ARP spoofing or packet-interception drivers:** WinDivert and Npcap are not bundled in v1.0.5, and ABSyncs SP does not spoof gateway/ARP packets to impersonate a router on a LAN. In Hotspot or Dual-NIC NAT mode, other devices must connect explicitly to this PC's hotspot or secondary LAN port and use it as their real gateway; stock Windows NAT routes traffic cleanly but does not include per-client `fq_codel`/`CAKE` SQM queue shaping for forwarded packets.
+- **No ARP spoofing:** ABSyncs SP does not spoof gateway/ARP packets to impersonate a router on a LAN. In Hotspot or Dual-NIC NAT mode, other devices must connect explicitly to this PC's Mobile Hotspot or secondary LAN port and use it as their real gateway.
+- **WinDivert Hotspot Shaper & Anti-Cheat Notice:** Hotspot download & upload traffic shaping uses the bundled signed `WinDivert64.sys` packet driver (LGPLv3 / GPLv2+). Clicking **Stop Shaper (Unload driver)** or closing ABSyncs SP stops and unloads the driver cleanly. Because some strict kernel anti-cheats (such as Riot Vanguard, FACEIT AC, or EAC) object to loaded packet-divert drivers while playing on the same PC, turn off the Hotspot Shaper before launching protected matches on that same machine (or run the Hotspot gateway on a separate PC).
+- **Honest Ping Improvement Limits:** Windows QoS, TCP ACK tuning, and background upload caps stop local bufferbloat spikes and OS queuing overhead, and Cloudflare WARP can significantly lower ping on poor ISP routes, but no desktop software can guarantee `-10%` lower idle ping when your ISP direct route is already near physical speed-of-light minimum.
 - Network checks can be affected by ICMP filtering, firewall rules, endpoint availability, and background activity.
 
 ## Build from source
@@ -81,10 +83,11 @@ release/github-assets-v1.0.5/ABSyncs-SP-Setup-1.0.5.exe
 - `NetworkOptimizerWindow.xaml` and `NetworkOptimizerWindow.xaml.cs` — Network Optimizer view, QoS controls, route preference UI, WARP controls, and diagnostic results.
 - `HardwareWindow.xaml` and `HardwareWindow.xaml.cs` — hardware specifications view.
 - `WarpService.cs` — Cloudflare WARP CLI discovery, status/mode inspection, toggling, and Direct vs WARP endpoint comparison.
-- `RouterAssistantService.cs` — local gateway ping/jitter probe, UPnP model lookup, and SQM/QoS bandwidth recommendation builder.
+- `GamerOptimizationService.cs` — one-click Windows TCP/MMCSS/NIC power latency optimization with full backup/restore and honest Before/After measurement.
+- `HotspotShaperService.cs` — WinDivert (`WINDIVERT_LAYER_NETWORK_FORWARD`) bidirectional token-bucket & small-UDP/ACK priority traffic shaper for Mobile Hotspot and Dual-NIC NAT.
 - `LanGatewayService.cs` — Windows Mobile Hotspot controls, reversible Dual-NIC NAT gateway (`New-NetNat` + `IPEnableRouter`), and downstream ARP client inspection.
-- `AppSettingsService.cs` — persistent JSON storage for app rules, target preferences, tray settings, and speed/baseline history.
-- `ABSyncs.SP.Tests/` — unit tests for WARP parsing, SQM calculation, QoS policy naming/validation, and settings persistence.
+- `AppSettingsService.cs` — persistent JSON storage for app rules, Hotspot shaper caps, target preferences, tray settings, and speed/baseline history.
+- `ABSyncs.SP.Tests/` — unit tests for WARP parsing, WinDivert ABI/filter/shaper classification & token-bucket pacing, Gamer Optimization comparison, QoS policy naming/validation, and settings persistence.
 - `NetworkOptimizerService.cs`, `RoutePreferenceService.cs`, `GameQosPolicyService.cs` — diagnostics, bufferbloat, adapter metric management, and Windows `NetQos` policy helpers.
 - `SpeedTestService.cs` and `HardwareDetectionService.cs` — speed test providers and hardware detection.
 - `installer/ABSyncsSP.iss` and `build-release.ps1` — Windows setup script, M-Lab disclosure acknowledgment, and release packaging.
