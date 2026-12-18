@@ -12,7 +12,7 @@ You do **not** need to be a router engineer to use this app. Complex manual rout
 - **Version:** `1.0.5` (`1.0.5.0`)
 - **Publisher:** `ABSyncs Software` ([absyncs.xyz](https://absyncs.xyz))
 - **Installer:** `ABSyncs-SP-Setup-1.0.5.exe` (Windows x64)
-- **SHA-256:** `D312F7A7FBE657123CB1B67C0B4AF6B0D967F6796C8BCC7533196C061ED75CD2`
+- **SHA-256:** `AF82CFB4D2617B0E270F5C503EA6B14693D74979E055D0CB41EEF3DE24ED2D68`
 
 1. Download `ABSyncs-SP-Setup-1.0.5.exe` from the ABSyncs SP GitHub Releases page (and verify its SHA-256 against the release notes).
 2. Run setup and accept the Windows Administrator prompt (**Yes**). Administrator permission is needed because Windows only lets elevated apps manage QoS rules, TCP/adapter settings, and the bundled WinDivert Hotspot Shaper.
@@ -81,8 +81,9 @@ Want to make your gaming connection smoother without tweaking router settings? O
 
 ### How it works for normal users
 
-1. **Share Internet Legitimately (No ARP Spoofing):**
-   - Click **`Start hotspot`** to share your PC's internet over Wi-Fi Mobile Hotspot (`192.168.137.0/24`), OR plug a second Ethernet cable/USB-LAN adapter into another PC or switch and click **`Enable NAT gateway`**.
+1. **Share Internet Legitimately & Connect Quickly with Wi-Fi QR (No ARP Spoofing):**
+   - Set your **Wi-Fi name (SSID)** (defaults to `absyncsSP`) and **Wi-Fi password** (minimum 8 ASCII characters, or click **`New password`** to generate one automatically). Click **`Apply Wi-Fi`** anytime to save to Windows, or just click **`Start hotspot`** to push those credentials and share internet (`192.168.137.0/24`).
+   - Scan the live **Wi-Fi QR code (with the ABSyncs logo printed inside the center using High-recovery Error Correction)** using an Android or iPhone camera to connect instantly without typing, or click **`Save QR PNG`** to print/share it. For wired setups, connect a second Ethernet/USB-LAN adapter and click **`Enable NAT gateway`**.
    - Other devices connect intentionally to this PC's Hotspot Wi-Fi or secondary LAN port—ABSyncs SP never impersonates your router or tricks devices on your network.
 2. **Real Download & Upload Traffic Shaping (`WinDivert`):**
    - Set **Hotspot download cap** (e.g., `10 Mbps`) and **Hotspot upload cap** (e.g., `3 Mbps`) using simple sliders.
