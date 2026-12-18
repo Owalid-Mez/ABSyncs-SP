@@ -12,7 +12,7 @@ You do **not** need to be a router engineer to use this app. Complex manual rout
 - **Version:** `1.0.5` (`1.0.5.0`)
 - **Publisher:** `ABSyncs Software` ([absyncs.xyz](https://absyncs.xyz))
 - **Installer:** `ABSyncs-SP-Setup-1.0.5.exe` (Windows x64)
-- **SHA-256:** `AF82CFB4D2617B0E270F5C503EA6B14693D74979E055D0CB41EEF3DE24ED2D68`
+- **SHA-256:** `E7FBB2CC354F40D697D7878DDCBF5C7F35ABB2F93D90F65BE12AB60D269BD202`
 
 1. Download `ABSyncs-SP-Setup-1.0.5.exe` from the ABSyncs SP GitHub Releases page (and verify its SHA-256 against the release notes).
 2. Run setup and accept the Windows Administrator prompt (**Yes**). Administrator permission is needed because Windows only lets elevated apps manage QoS rules, TCP/adapter settings, and the bundled WinDivert Hotspot Shaper.
