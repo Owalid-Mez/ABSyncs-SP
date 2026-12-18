@@ -23,9 +23,7 @@ The release builds a self-contained Windows x64 application (with the official s
 ## User guides
 
 - [English User Guide (Plain-language visual walkthrough)](USER-GUIDE-EN.md) — explains every screen and technical term (Latency, Jitter, Bufferbloat, DSCP, SQM, WARP, NAT, Traceroute) with screenshots.
-- [English User Guide (docs mirror)](docs/USER-GUIDE-EN.md)
-- [دليل الاستخدام باللغة العربية (شرح مبسط بالصور)](docs/USER-GUIDE-AR.md)
-- [English guide on absyncs.xyz](https://absyncs.xyz/absyncs-sp-guide)
+- [دليل الاستخدام باللغة العربية (شرح مبسط بالصور)](USER-GUIDE-AR.md)
 
 ## What it does
 
@@ -54,43 +52,5 @@ The release builds a self-contained Windows x64 application (with the official s
 - **WinDivert Hotspot Shaper & Anti-Cheat Notice:** Hotspot download & upload traffic shaping uses the bundled signed `WinDivert64.sys` packet driver (LGPLv3 / GPLv2+). Clicking **Stop Shaper (Unload driver)** or closing ABSyncs SP stops and unloads the driver cleanly. Because some strict kernel anti-cheats (such as Riot Vanguard, FACEIT AC, or EAC) object to loaded packet-divert drivers while playing on the same PC, turn off the Hotspot Shaper before launching protected matches on that same machine (or run the Hotspot gateway on a separate PC).
 - **Honest Ping Improvement Limits:** Windows QoS, TCP ACK tuning, and background upload caps stop local bufferbloat spikes and OS queuing overhead, and Cloudflare WARP can significantly lower ping on poor ISP routes, but no desktop software can guarantee `-10%` lower idle ping when your ISP direct route is already near physical speed-of-light minimum.
 - Network checks can be affected by ICMP filtering, firewall rules, endpoint availability, and background activity.
-
-## Build from source
-
-Requirements: Windows, .NET 10 SDK, and Inno Setup 6 (for the installer).
-
-Build and verify:
-
-```powershell
-dotnet build ABSyncs.SP.csproj -c Release
-```
-
-Build the self-contained Windows x64 installer and refresh `README-GITHUB-RELEASE.md` with the generated SHA-256:
-
-```powershell
-.\build-release.ps1
-```
-
-The upload-only GitHub asset is written to:
-
-```text
-release/github-assets-v1.0.5/ABSyncs-SP-Setup-1.0.5.exe
-```
-
-## Repository layout
-
-- `MainWindow.xaml` and `MainWindow.xaml.cs` — main window shell, navigation, English/Arabic localization, speed test UI, live traffic graph, and system tray mode.
-- `NetworkOptimizerWindow.xaml` and `NetworkOptimizerWindow.xaml.cs` — Network Optimizer view, QoS controls, route preference UI, WARP controls, and diagnostic results.
-- `HardwareWindow.xaml` and `HardwareWindow.xaml.cs` — hardware specifications view.
-- `WarpService.cs` — Cloudflare WARP CLI discovery, status/mode inspection, toggling, and Direct vs WARP endpoint comparison.
-- `GamerOptimizationService.cs` — one-click Windows TCP/MMCSS/NIC power latency optimization with full backup/restore and honest Before/After measurement.
-- `HotspotShaperService.cs` — WinDivert (`WINDIVERT_LAYER_NETWORK_FORWARD`) bidirectional token-bucket & small-UDP/ACK priority traffic shaper for Mobile Hotspot and Dual-NIC NAT.
-- `LanGatewayService.cs` and `HotspotQrService.cs` — Windows Mobile Hotspot controls, custom `absyncsSP` SSID/password management, Wi-Fi QR code rendering with the centered ABSyncs palm logo, reversible Dual-NIC NAT gateway (`New-NetNat` + `IPEnableRouter`), and downstream ARP client inspection.
-- `AppSettingsService.cs` — persistent JSON storage for app rules, Hotspot shaper caps & Wi-Fi credentials, target preferences, tray settings, and speed/baseline history.
-- `ABSyncs.SP.Tests/` — unit tests for WARP parsing, WinDivert ABI/filter/shaper classification & token-bucket pacing, Gamer Optimization comparison, Hotspot QR/credential escaping & generation, QoS policy naming/validation, and settings persistence.
-- `NetworkOptimizerService.cs`, `RoutePreferenceService.cs`, `GameQosPolicyService.cs` — diagnostics, bufferbloat, adapter metric management, and Windows `NetQos` policy helpers.
-- `SpeedTestService.cs` and `HardwareDetectionService.cs` — speed test providers and hardware detection.
-- `installer/ABSyncsSP.iss` and `build-release.ps1` — Windows setup script, M-Lab disclosure acknowledgment, and release packaging.
-- `docs/` — localized documentation (`USER-GUIDE-AR.md`) and redacted screenshots (`docs/images/`).
 
 © 2026 ABSyncs Software. All rights reserved.
